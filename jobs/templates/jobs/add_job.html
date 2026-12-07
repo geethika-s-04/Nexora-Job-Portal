@@ -1,0 +1,113 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Job | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/nexora.css' %}?v=8">
+
+    <style>
+        body {
+            background: #10100f;
+            color: #eee8dc;
+        }
+
+        .job-form-container {
+            max-width: 750px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #191815;
+            border: 1px solid #514b3d;
+            border-radius: 12px;
+        }
+
+        .job-form-container h2 {
+            color: #e7ca89;
+            margin-bottom: 25px;
+        }
+
+        .job-form-container label {
+            color: #d6b56d;
+            margin-bottom: 8px;
+        }
+
+        .job-form-container input,
+        .job-form-container select,
+        .job-form-container textarea {
+            background: #26241f;
+            color: #eee8dc;
+            border: 1px solid #514b3d;
+            margin-bottom: 18px;
+        }
+
+        .job-form-container input:focus,
+        .job-form-container select:focus,
+        .job-form-container textarea:focus {
+            background: #26241f;
+            color: #fff;
+            border-color: #d6b56d;
+            box-shadow: none;
+        }
+
+        .job-form-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .gold-btn {
+            background: #d6b56d;
+            color: #10100f;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .gold-btn:hover {
+            background: #e7ca89;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="job-form-container">
+
+        <h2>Post a New Job</h2>
+        <p>Fill in the details below to publish a job opening.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div>
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="text-danger">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="gold-btn">
+                Publish Job
+            </button>
+
+            <a href="{% url 'recruiter_dashboard' %}"
+               class="btn btn-outline-secondary ms-2">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

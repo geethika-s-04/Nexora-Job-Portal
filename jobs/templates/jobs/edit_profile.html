@@ -1,0 +1,131 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/nexora.css' %}?v=6">
+
+    <style>
+        body {
+            background: #10100f;
+            color: #f5f1e8;
+        }
+
+        .edit-container {
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 20px;
+        }
+
+        .edit-card {
+            background: #1b1a18;
+            border: 1px solid #39362e;
+            border-radius: 16px;
+            padding: 35px;
+        }
+
+        .edit-card h2 {
+            color: #d8b96e;
+            margin-bottom: 25px;
+        }
+
+        .edit-card label {
+            color: #e5dfd2;
+            margin-bottom: 8px;
+        }
+
+        .edit-card input {
+            background: #26241f;
+            color: #fff;
+            border: 1px solid #514b3d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .edit-card input:focus {
+            background: #26241f;
+            color: #fff;
+            border-color: #d8b96e;
+            box-shadow: none;
+        }
+
+        .edit-card .btn-primary {
+            background: #d8b96e;
+            color: #171511;
+            border: none;
+        }
+
+        .back-link {
+            color: #d8b96e;
+            text-decoration: none;
+        }
+
+        .errorlist {
+            color: #ff7777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <div class="mb-4">
+        <a href="{% url 'candidate_dashboard' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="edit-card">
+
+        <h2>Edit My Profile</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in user_form %}
+                <div class="mb-3">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            {% for field in phone_form %}
+                <div class="mb-3">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary btn-pill mt-3">
+                Save Changes
+            </button>
+
+            <a href="{% url 'candidate_dashboard' %}"
+               class="btn btn-outline-light btn-pill mt-3">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

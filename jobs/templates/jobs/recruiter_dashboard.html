@@ -1,0 +1,339 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/nexora.css' %}?v=10">
+
+    <style>
+        body {
+            background: #10100f;
+            color: #f5f1e8;
+        }
+
+        .recruiter-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 25px;
+        }
+
+        .recruiter-card {
+            background: #1b1a18;
+            border: 1px solid #39362e;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        h1, h2 {
+            color: #d8b96e;
+        }
+
+        .table {
+            color: #eee8dc;
+            margin-top: 25px;
+            vertical-align: middle;
+        }
+
+        .table th {
+            color: #d8b96e;
+            border-color: #514b3d;
+        }
+
+        .table td {
+            border-color: #39362e;
+        }
+
+        .muted {
+            color: #aaa59a;
+        }
+
+        .back-link {
+            color: #d8b96e;
+            text-decoration: none;
+        }
+
+        .empty-message {
+            padding: 30px;
+            text-align: center;
+            color: #aaa59a;
+        }
+        .table {
+            --bs-table-bg: #1b1a18;
+            --bs-table-color: #eee8dc;
+            --bs-table-border-color: #39362e;
+        }
+
+        .table > :not(caption) > * > * {
+            background-color: #1b1a18 !important;
+            color: #eee8dc !important;
+            border-color: #39362e !important;
+        }
+
+        .table th {
+            color: #d8b96e !important;
+            background: #24221e !important;
+        }
+
+        .table tbody tr:hover td {
+            background: #29261f !important;
+        }
+
+        .table select {
+            background-color: #26241f;
+            color: #eee8dc;
+            border: 1px solid #514b3d;
+            max-width: 150px;
+        }
+
+        .table select:focus {
+            border-color: #d8b96e;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="recruiter-container">
+
+    
+<!-- Dashboard Header -->
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h1>Recruiter Dashboard</h1>
+        <p class="muted">Manage candidate applications at Nexora.</p>
+
+        <a href="{% url 'add_job' %}" class="btn btn-primary mb-4">
+            + Post a New Job
+        </a>
+    </div>
+
+    <a href="{% url 'home' %}" class="back-link">
+        Back to Home
+    </a>
+</div>
+
+<!-- Recruiter Analytics -->
+<div class="row g-4 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Total Jobs</h6>
+            <h2>{{ total_jobs }}</h2>
+            <small>All job postings</small>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Active Jobs</h6>
+            <h2>{{ active_jobs }}</h2>
+            <small>Currently active</small>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Inactive Jobs</h6>
+            <h2>{{ inactive_jobs }}</h2>
+            <small>Currently inactive</small>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Total Applications</h6>
+            <h2>{{ total_applications }}</h2>
+            <small>Applications received</small>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Pending</h6>
+            <h2>{{ pending_applications }}</h2>
+            <small>Awaiting review</small>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Shortlisted</h6>
+            <h2>{{ shortlisted_applications }}</h2>
+            <small>Shortlisted candidates</small>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Rejected</h6>
+            <h2>{{ rejected_applications }}</h2>
+            <small>Rejected applications</small>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="analytics-card">
+            <h6>Accepted</h6>
+            <h2>{{ accepted_applications }}</h2>
+            <small>Accepted candidates</small>
+        </div>
+    </div>
+
+</div>
+
+<!-- All Applications section continues below -->
+
+
+    <div class="recruiter-card">
+
+        <h2>All Applications</h2>
+
+<!-- My Job Listings -->
+<div class="mt-5 mb-4">
+    <h3>My Job Listings</h3>
+    <p>Manage the jobs currently posted on Nexora.</p>
+</div>
+
+<div class="table-responsive mb-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Category</th>
+                <th>Job Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>{{ job.title }}</td>
+                <td>{{ job.company }}</td>
+                <td>{{ job.location }}</td>
+                <td>{{ job.category }}</td>
+                <td>{{ job.job_type }}</td>
+                <td>
+                    {% if job.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Inactive</span>
+                    {% endif %}
+                </td>
+                
+                <td>
+                    <a href="{% url 'edit_job' job.pk %}" class="btn btn-sm btn-primary mb-2">Edit</a>
+
+                    <form method="POST"
+                          action="{% url 'delete_job' job.pk %}"
+                          onsubmit="return confirm('Are you sure you want to delete this job?');"
+                          style="display: inline;">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-sm btn-danger">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7">No jobs have been posted yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+        {% if applications %}
+        <div class="table-responsive">
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Email</th>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.applicant_name }}</td>
+                        <td>{{ application.email }}</td>
+                        <td>{{ application.job.title }}</td>
+                        <td>{{ application.job.company }}</td>
+                        <td>{{ application.applied_on|date:"d M Y" }}</td>
+                        
+                        <td>
+                            <form method="POST"
+                                  action="{% url 'update_application_status' application.pk %}">
+
+                                {% csrf_token %}
+
+                                <select name="status" class="form-select form-select-sm mb-2">
+                                    <option value="Pending"
+                                        {% if application.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Shortlisted"
+                                        {% if application.status == 'Shortlisted' %}selected{% endif %}>
+                                        Shortlisted
+                                    </option>
+
+                                    <option value="Rejected"
+                                        {% if application.status == 'Rejected' %}selected{% endif %}>
+                                        Rejected
+                                    </option>
+
+                                    <option value="Accepted"
+                                        {% if application.status == 'Accepted' %}selected{% endif %}>
+                                        Accepted
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+        {% else %}
+            <div class="empty-message">
+                No applications have been submitted yet.
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse Jobs — Filter roles by category, type &amp; salary | Roster</title>
+<meta name="description" content="Browse the full Roster job board. Filter openings instantly by category, job type, salary range and remote-only — all with vanilla JavaScript, built on Bootstrap 5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'jobs/css/vendor/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'jobs/css/nexora.css' %}?v=2">
+</head>
+<body>
+<a class="skip-link" href="#board">Skip to content</a>
+
+<!-- ============================================================ Navbar -->
+<header class="site-nav" id="siteNav">
+  <div class="container-x">
+    <div class="nav-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="Nexora home" >
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+        </span>
+        Ros<b>ter</b>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="{% url 'job_list' %}" class="active" aria-current="page">Find jobs</a>
+        <a href="{% url 'home' %}#categories">Categories</a>
+        <a href="{% url 'home' %}#how">How it works</a>
+        <a href="{% url 'home' %}#companies">Companies</a>
+        <a href="{% url 'home' %}#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="signin" href="#">Sign in</a>
+        <a class="btn btn-primary btn-pill" href="{% url 'home' %}#employers">Post a job</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ Page head -->
+<section class="page-head">
+  <div class="container-x">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      <span>Browse jobs</span>
+    </nav>
+    <h1>Browse open jobs</h1>
+    <p>Filter the whole board by category, type, salary and location — results update as you go.</p>
+  </div>
+</section>
+
+<!-- ============================================================ Board -->
+<main id="board" class="board">
+  <div class="container-x">
+
+    <button class="btn btn-outline-ink btn-pill filters-toggle" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersPanel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      Filters
+    </button>
+
+    <div class="board-grid">
+      <!-- Sidebar filters -->
+      <aside class="filters is-collapsed" id="filtersPanel" aria-label="Job filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button type="button" id="clearFilters">Clear all</button>
+        </div>
+        <div class="filters-body">
+          <!-- keyword -->
+          <div class="fgroup">
+            <h3>Keyword</h3>
+            <label class="field" style="display:flex;align-items:center;gap:9px;background:var(--bg-soft);border-radius:10px;padding:4px 12px">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6b7488" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="fKeyword" placeholder="Title, company, skill" style="border:none;background:transparent;width:100%;padding:9px 0;font-family:inherit;font-size:.98rem;color:var(--ink)">
+            </label>
+          </div>
+          <!-- category -->
+          <div class="fgroup">
+            <h3>Category</h3>
+            <label class="check"><input type="checkbox" class="f-cat" value="development"> Development <span class="cnt">4</span></label>
+            <label class="check"><input type="checkbox" class="f-cat" value="data-analytics"> Data Analytics <span class="cnt">2</span></label>
+            <label class="check"><input type="checkbox" class="f-cat" value="design"> Design <span class="cnt">2</span></label>
+            <label class="check"><input type="checkbox" class="f-cat" value="marketing"> Marketing <span class="cnt">2</span></label>
+            <label class="check"><input type="checkbox" class="f-cat" value="management"> Management <span class="cnt">2</span></label>
+            
+          </div>
+          <!-- job type -->
+          <div class="fgroup">
+            <h3>Job type</h3>
+            <label class="check"><input type="checkbox" class="f-type" value="full-time"> Full Time <span class="cnt">8</span></label>
+            <label class="check"><input type="checkbox" class="f-type" value="part-time"> Part Time <span class="cnt">4</span></label>
+            <label class="check"><input type="checkbox" class="f-type" value="internship"> Internship <span class="cnt">2</span></label>
+          </div>
+          <!-- salary -->
+          
+          <!-- remote toggle -->
+          <div class="fgroup">
+            <div class="toggle-row">
+              <span>Remote only</span>
+              <span class="switch"><input type="checkbox" id="fRemote" aria-label="Show remote jobs only"><span class="track"></span></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results -->
+      <div class="board-main">
+        <div class="result-line">
+          <div class="count">
+          Showing <b id="resultCount">{{ jobs|length }}</b> of {{ jobs|length }} jobs
+          </div>
+          <div class="board-sort">
+            <label for="sortBy">Sort by</label>
+            <select id="sortBy">
+              <option value="recent">Most recent</option>
+              
+            </select>
+          </div>
+        </div>
+
+        
+<div class="job-list" id="jobList">
+
+    {% for job in jobs %}
+
+    <article class="job reveal"
+         data-category="{{ job.category|slugify }}"
+         data-type="{{ job.job_type|slugify }}"
+         data-keywords="{{ job.title }} {{ job.company }} {{ job.location }} {{ job.category }}"
+         data-posted="{{ job.posted_on|date:'U' }}">
+
+        <span class="logo-chip lc-blue" aria-hidden="true">
+            {{ job.company|first|upper }}
+        </span>
+
+        <div class="job-main">
+
+            <h3 class="job-title">
+    <a href="{% url 'job_detail' job.pk %}">
+        {{ job.title }}
+    </a>
+</h3>
+
+            <p class="job-company">
+                <b>{{ job.company }}</b>
+            </p>
+
+            <div class="job-meta">
+
+                <span>
+                    {{ job.location }}
+                </span>
+
+                <span class="salary tnum">
+                    {{ job.salary }}
+                </span>
+
+            </div>
+
+            <div class="job-tags">
+                <span class="tag">{{ job.category }}</span>
+            </div>
+
+        </div>
+
+        <div class="job-side">
+
+            <span class="type-badge tb-full">
+                {{ job.job_type }}
+            </span>
+
+            <span class="job-posted">
+                {{ job.posted_on|timesince }} ago
+            </span>
+
+            <a class="btn btn-outline-ink btn-pill" href="#">
+                Apply
+            </a>
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <p>No jobs are currently available.</p>
+
+    {% endfor %}
+
+</div>
+
+
+        <div class="no-results" id="noResults">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <h3>No jobs match those filters</h3>
+          <p>Try widening your salary range or clearing a category to see more roles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================ Footer -->
+<footer class="site-footer">
+  <div class="container-x">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+          <span style="color:#fff">Ros<b>ter</b></span>
+        </a>
+        <p>The job board that puts honest salaries and a candidate-friendly process first. Find work that fits — or the person who fits your team.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Roster on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 4h-2l10.9 16Z"/></svg></a>
+          <a href="#" aria-label="Roster on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.5 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.08-3.4-2.08 0-2.4 1.6-2.4 3.3V21H9V9Z"/></svg></a>
+          <a href="#" aria-label="Roster on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>For candidates</h4>
+        <ul>
+          <li><a href="jobs.html">Browse jobs</a></li>
+          <li><a href="index.html#categories">Categories</a></li>
+          <li><a href="index.html#alerts">Job alerts</a></li>
+          <li><a href="#">Career advice</a></li>
+          <li><a href="#">Salary guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For employers</h4>
+        <ul>
+          <li><a href="index.html#employers">Post a job</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Applicant tracking</a></li>
+          <li><a href="#">Employer branding</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Help center</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Roster. Free Bootstrap 5 template by uiCookies.</span>
+      <span class="legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'jobs/js/vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'jobs/js/main.js' %}"></script>
+</body>
+</html>

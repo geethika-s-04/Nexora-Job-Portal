@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.title }} | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/nexora.css' %}?v=2">
+
+    <style>
+        .detail-container {
+            max-width: 950px;
+            margin: 70px auto;
+            padding: 30px;
+        }
+
+        .detail-card {
+            background: #191816;
+            border: 1px solid #35322c;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .detail-card h1 {
+            color: #f5f0e6;
+            font-weight: 700;
+        }
+
+        .detail-card p {
+            color: #d0c8b8;
+            line-height: 1.8;
+        }
+
+        .detail-label {
+            color: #d6b56d;
+            font-weight: 600;
+        }
+
+        .back-link {
+            color: #d6b56d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="detail-container">
+{% if messages %}
+    {% for message in messages %}
+        <script>
+            alert("{{ message|escapejs }}");
+        </script>
+    {% endfor %}
+{% endif %}
+    <a href="{% url 'job_list' %}" class="back-link">
+        ← Back to Jobs
+    </a>
+
+    <div class="detail-card mt-4">
+
+        <h1>{{ job.title }}</h1>
+
+        <h5 class="mt-2" style="color:#d6b56d;">
+            {{ job.company }}
+        </h5>
+
+        <hr style="border-color:#35322c;">
+
+        <p><span class="detail-label">Location:</span> {{ job.location }}</p>
+
+        <p><span class="detail-label">Category:</span> {{ job.category }}</p>
+
+        <p><span class="detail-label">Job Type:</span> {{ job.job_type }}</p>
+
+        <p><span class="detail-label">Salary:</span> {{ job.salary }}</p>
+
+        <hr style="border-color:#35322c;">
+
+        <h4 class="detail-label">Job Description</h4>
+
+        <p>{{ job.description|linebreaks }}</p>
+
+        <p class="mt-4">
+            <span class="detail-label">Posted:</span>
+            {{ job.posted_on|timesince }} ago
+        </p>
+
+        <hr style="border-color:#35322c;">
+
+<h4 class="detail-label mt-4">Apply for this Position</h4>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="detail-label">Full Name</label>
+        {{ form.applicant_name }}
+        {{ form.applicant_name.errors }}
+    </div>
+
+    <div class="mb-3">
+        <label class="detail-label">Email Address</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+    </div>
+
+    <button type="submit" class="btn btn-outline-ink btn-pill mt-3">
+        Submit Application
+    </button>
+</form>
+
+    </div>
+</div>
+
+</body>
+</html>

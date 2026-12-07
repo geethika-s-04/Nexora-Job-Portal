@@ -1,0 +1,814 @@
+
+/* NEXORA - Dark Luxury Theme */
+
+:root {
+    --ink: #f5f0e6;
+    --ink-2: #d0c8b8;
+    --muted: #a49b8e;
+    --faint: #777064;
+
+    --line: #35322c;
+    --line-2: #292721;
+
+    --bg: #10100f;
+    --bg-soft: #191816;
+    --bg-soft-2: #22201c;
+
+    --primary: #d6b56d;
+    --primary-ink: #10100f;
+    --primary-2: #e7ca89;
+    --primary-soft: #30291b;
+
+    --accent: #d6b56d;
+    --accent-ink: #10100f;
+    --accent-soft: #30291b;
+
+    --green: #75a88a;
+    --green-ink: #183d2a;
+    --green-soft: #1c3024;
+}
+
+/* Main page */
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* Navigation */
+
+.site-nav {
+    background: #10100f;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Links */
+
+a {
+    color: var(--primary);
+}
+
+/* Text selection */
+
+::selection {
+    background: #d6b56d;
+    color: #10100f;
+}
+
+
+/* =================================
+   NEXORA - HOW IT WORKS SECTION
+================================= */
+
+#how {
+    background: #10100f !important;
+    color: #f5f0e6;
+}
+
+#how .section-title {
+    color: #f5f0e6;
+}
+
+#how .section-sub {
+    color: #a49b8e;
+}
+
+#how .eyebrow {
+    color: #d6b56d;
+}
+
+/* Tabs */
+
+#how .flow-tab {
+    background: #191816;
+    color: #d0c8b8;
+    border: 1px solid #35322c;
+}
+
+#how .flow-tab[aria-selected="true"] {
+    background: #d6b56d;
+    color: #10100f;
+    border-color: #d6b56d;
+}
+
+/* Steps panel */
+
+#how .flow-panel {
+    background: #191816 !important;
+    color: #f5f0e6;
+    border: 1px solid #35322c;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* Individual steps */
+
+#how .flow-step {
+    background: #22201c;
+    border: 1px solid #35322c;
+    border-radius: 14px;
+    padding: 22px;
+    transition: all 0.3s ease;
+}
+
+#how .flow-step:hover {
+    border-color: #d6b56d;
+    transform: translateY(-5px);
+}
+
+#how .flow-step h3 {
+    color: #e7ca89;
+}
+
+#how .flow-step p {
+    color: #b9b0a1;
+}
+
+#how .step-n {
+    color: #d6b56d;
+}
+
+
+/* Fix the outer How It Works container */
+
+#how,
+#how .flow-inner,
+#how .flow-tabs {
+    background: #10100f !important;
+}
+
+/* Make the section spacing consistent */
+
+#how .flow-inner {
+    border-radius: 18px;
+}
+
+/* Tab styling */
+
+#how .flow-tab {
+    background: #22201c !important;
+    color: #d0c8b8 !important;
+    border: 1px solid #35322c !important;
+}
+
+#how .flow-tab[aria-selected="true"] {
+    background: #d6b56d !important;
+    color: #10100f !important;
+}
+
+/* Step cards */
+
+#how .flow-step {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+}
+
+#how .flow-step:hover {
+    border-color: #d6b56d !important;
+    box-shadow: 0 8px 25px rgba(214, 181, 109, 0.10);
+}
+
+
+/* =================================
+   NEXORA - FAQ SECTION
+================================= */
+
+#faq {
+    background: #10100f !important;
+    color: #f5f0e6;
+}
+
+#faq .section-title {
+    color: #f5f0e6;
+}
+
+#faq .section-sub {
+    color: #a49b8e;
+}
+
+#faq .eyebrow {
+    color: #d6b56d;
+}
+
+/* FAQ container */
+
+#faq .faq-list {
+    background: transparent !important;
+}
+
+/* Individual FAQ cards */
+
+#faq .faq {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+
+#faq .faq:hover {
+    border-color: #d6b56d !important;
+}
+
+/* Question */
+
+#faq .faq summary {
+    background: #191816 !important;
+    color: #f5f0e6 !important;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Answer */
+
+#faq .faq-body {
+    background: #191816 !important;
+    padding: 0 24px 20px;
+}
+
+#faq .faq-body p {
+    color: #b9b0a1 !important;
+    line-height: 1.8;
+}
+
+/* Plus icon */
+
+#faq .plus {
+    color: #d6b56d;
+}
+
+
+/* NEXORA - Dark dropdown styling */
+
+select,
+select.form-select {
+    background-color: #191816 !important;
+    color: #f5f0e6 !important;
+    border: 1px solid #d6b56d !important;
+    color-scheme: dark;
+}
+
+select option {
+    background-color: #191816;
+    color: #f5f0e6;
+}
+
+select:focus {
+    border-color: #e7ca89 !important;
+    box-shadow: 0 0 0 3px rgba(214, 181, 109, 0.15) !important;
+    outline: none;
+}
+
+
+
+/* NEXORA - Load More Button Fix */
+
+#board .loadmore-wrap #loadMore,
+#board .loadmore-wrap #loadMore:link,
+#board .loadmore-wrap #loadMore:visited {
+    background: #d6b56d !important;
+    background-color: #d6b56d !important;
+    color: #17140e !important;
+    border: 1px solid #d6b56d !important;
+    box-shadow: none !important;
+}
+
+#board .loadmore-wrap #loadMore:hover {
+    background: #f0d99f !important;
+    color: #17140e !important;
+    border-color: #f0d99f !important;
+}
+
+#board .loadmore-wrap #loadMore:focus,
+#board .loadmore-wrap #loadMore:active {
+    background: #c5a45e !important;
+    color: #17140e !important;
+    border-color: #c5a45e !important;
+    box-shadow: none !important;
+}
+
+
+
+/* =====================================
+   NEXORA - LUXURY FOOTER
+===================================== */
+
+.site-footer {
+    background: #0b0b0a !important;
+    color: #f5f0e6 !important;
+    border-top: 1px solid #393329;
+    padding-top: 65px;
+}
+
+.site-footer .footer-brand p {
+    color: #a49b8e !important;
+    line-height: 1.8;
+}
+
+.site-footer .footer-col h4 {
+    color: #d6b56d !important;
+}
+
+.site-footer .footer-col ul li a {
+    color: #b9b0a1 !important;
+    transition: color 0.3s ease;
+}
+
+.site-footer .footer-col ul li a:hover {
+    color: #e5c77e !important;
+}
+
+.site-footer .footer-social a {
+    color: #d6b56d !important;
+    transition: all 0.3s ease;
+}
+
+.site-footer .footer-social a:hover {
+    color: #fff0c7 !important;
+}
+
+.site-footer .footer-bottom {
+    border-top: 1px solid #393329;
+    color: #938a7d !important;
+    padding-top: 22px;
+}
+
+.site-footer .footer-bottom a {
+    color: #b9b0a1 !important;
+}
+
+.site-footer .footer-bottom a:hover {
+    color: #e5c77e !important;
+}
+
+.site-footer .brand {
+    color: #f5f0e6 !important;
+}
+
+
+.btn-outline-ink {
+    background: #d6b56d !important;
+    color: #10100f !important;
+    border: 1.5px solid #d6b56d !important;
+}
+
+.btn-outline-ink:hover {
+    background: #e7ca89 !important;
+    color: #10100f !important;
+    border-color: #e7ca89 !important;
+}
+
+
+/* =====================================
+   NEXORA - DARK JOB BOARD
+===================================== */
+
+/* Job board background */
+#board,
+.board {
+    background: var(--bg) !important;
+    color: var(--ink) !important;
+}
+
+/* Filter sidebar */
+#filtersPanel,
+.filters {
+    background: var(--bg-soft) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px;
+    color: var(--ink) !important;
+}
+
+.filters-head,
+.filters-body {
+    background: var(--bg-soft) !important;
+    color: var(--ink) !important;
+}
+
+.filters-head {
+    border-bottom: 1px solid var(--line) !important;
+}
+
+.filters-head h2,
+.fgroup h3 {
+    color: var(--primary) !important;
+}
+
+.fgroup {
+    border-color: var(--line) !important;
+}
+
+.filters .check {
+    color: var(--ink-2) !important;
+}
+
+.filters .cnt {
+    color: var(--muted) !important;
+}
+
+/* Keyword input */
+#fKeyword {
+    background: var(--bg-soft-2) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line) !important;
+}
+
+#fKeyword::placeholder {
+    color: var(--muted) !important;
+}
+
+/* Job cards */
+#jobList .job {
+    background: var(--bg-soft) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px;
+    color: var(--ink) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+#jobList .job:hover {
+    background: var(--bg-soft-2) !important;
+    border-color: var(--primary) !important;
+    transform: translateY(-3px);
+}
+
+/* Job information */
+.job-title,
+.job-title a {
+    color: var(--ink) !important;
+}
+
+.job-title a:hover {
+    color: var(--primary) !important;
+}
+
+.job-company,
+.job-company b {
+    color: var(--ink-2) !important;
+}
+
+.job-meta {
+    color: var(--muted) !important;
+}
+
+.job-meta .salary {
+    color: var(--green) !important;
+    font-weight: 700;
+}
+
+.job-posted {
+    color: var(--muted) !important;
+}
+
+/* Job category tags */
+.job-tags .tag {
+    background: var(--primary-soft) !important;
+    color: var(--primary-2) !important;
+    border: 1px solid var(--line) !important;
+}
+
+/* Job type badges */
+.job-side .type-badge {
+    background: var(--primary-soft) !important;
+    color: var(--primary-2) !important;
+}
+
+/* Results heading */
+.result-line,
+.result-line .count,
+.result-line b {
+    color: var(--ink) !important;
+}
+
+.board-sort label {
+    color: var(--muted) !important;
+}
+
+/* No results message */
+.no-results {
+    background: var(--bg-soft) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line) !important;
+}
+
+.no-results h3 {
+    color: var(--ink) !important;
+}
+
+.no-results p {
+    color: var(--muted) !important;
+}
+/* Fix white filter sidebar */
+.filters {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    box-shadow: none !important;
+}
+
+.filters-head,
+.filters-body {
+    background: #191816 !important;
+}
+/* NEXORA JOB CARD OVERRIDES */
+
+#jobList .job {
+    background-color: #191816 !important;
+    border: 1px solid #35322c !important;
+}
+
+#jobList .job-title a {
+    color: #f5f0e6 !important;
+}
+
+#jobList .job-company,
+#jobList .job-company b {
+    color: #d0c8b8 !important;
+}
+
+#jobList .job-meta .salary {
+    color: #d6b56d !important;
+}
+
+#jobList .type-badge {
+    background-color: #30291b !important;
+    color: #e7ca89 !important;
+    border: 1px solid #6b5831 !important;
+}
+
+#jobList .job-posted {
+    color: #a49b8e !important;
+}
+
+
+/* =========================================
+   NEXORA - HOMEPAGE DARK THEME FIX
+========================================= */
+
+/* Main homepage sections */
+.hero,
+.stats,
+section.section,
+section.section-soft {
+    background: #10100f !important;
+    color: #f5f0e6 !important;
+}
+
+/* Section headings */
+.section-title {
+    color: #f5f0e6 !important;
+}
+
+.section-sub {
+    color: #a49b8e !important;
+}
+
+.eyebrow {
+    color: #d6b56d !important;
+}
+
+/* Statistics cards */
+.stat {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.stat .num {
+    color: #e7ca89 !important;
+}
+
+.stat .lbl {
+    color: #b9b0a1 !important;
+}
+
+/* Category cards */
+.cat-card {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    color: #f5f0e6 !important;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.cat-card h3 {
+    color: #f5f0e6 !important;
+}
+
+.cat-card .count {
+    color: #b9b0a1 !important;
+}
+
+.cat-card .count b {
+    color: #d6b56d !important;
+}
+
+.cat-card:hover {
+    background: #22201c !important;
+    border-color: #d6b56d !important;
+    transform: translateY(-4px);
+}
+
+/* Featured jobs section */
+.filterbar {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+}
+
+.filterbar .field {
+    background: #22201c !important;
+    border-color: #35322c !important;
+}
+
+.filterbar input {
+    background: transparent !important;
+    color: #f5f0e6 !important;
+}
+
+.filterbar input::placeholder {
+    color: #a49b8e !important;
+}
+
+.result-line {
+    color: #d0c8b8 !important;
+}
+
+/* Company wordmarks */
+.wordmarks {
+    color: #d0c8b8 !important;
+}
+
+/* Testimonials */
+.tst {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    border-radius: 16px;
+    color: #d0c8b8 !important;
+}
+
+.tst blockquote {
+    color: #d0c8b8 !important;
+}
+
+.tst .who strong {
+    color: #f5f0e6 !important;
+}
+
+.tst .who span {
+    color: #a49b8e !important;
+}
+
+/* Job alerts */
+.alerts-box {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    border-radius: 18px;
+}
+
+.alerts-box .section-title {
+    color: #f5f0e6 !important;
+}
+
+.alerts-box .section-sub,
+.alerts-box .form-note {
+    color: #a49b8e !important;
+}
+
+/* Employer section */
+.employer-cta {
+    background: #191816 !important;
+    border: 1px solid #35322c !important;
+    border-radius: 18px;
+}
+
+.employer-cta h2 {
+    color: #f5f0e6 !important;
+}
+
+.employer-cta p,
+.employer-cta li {
+    color: #d0c8b8 !important;
+}
+
+/* =========================================
+   NEXORA - HERO SEARCH & FLOATING CARDS
+========================================= */
+
+/* Hero search bar */
+.hero .searchbar {
+    background: #191816 !important;
+    border: 1px solid #494337 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    padding: 8px !important;
+}
+
+/* Search fields */
+.hero .searchbar .field {
+    background: transparent !important;
+    color: #d6b56d !important;
+    border-color: #494337 !important;
+}
+
+.hero .searchbar input,
+.hero .searchbar select {
+    background: transparent !important;
+    color: #f5f0e6 !important;
+}
+
+.hero .searchbar input::placeholder {
+    color: #a49b8e !important;
+}
+
+.hero .searchbar select option {
+    background: #191816;
+    color: #f5f0e6;
+}
+
+.hero .searchbar .field svg {
+    color: #d6b56d !important;
+}
+
+/* Popular search chips */
+.hero .search-chips .chip {
+    background: #24221e !important;
+    border: 1px solid #494337 !important;
+    color: #e0d7c7 !important;
+}
+
+.hero .search-chips .chip:hover {
+    background: #30291b !important;
+    border-color: #d6b56d !important;
+    color: #e7ca89 !important;
+}
+
+.hero .search-chips .lbl {
+    color: #b9b0a1 !important;
+}
+
+/* Floating information cards */
+.hero .hero-card {
+    background: #191816 !important;
+    border: 1px solid #494337 !important;
+    color: #f5f0e6 !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35) !important;
+}
+
+.hero .hero-card small {
+    color: #a49b8e !important;
+}
+
+.hero .hero-card strong {
+    color: #f5f0e6 !important;
+}
+
+.hero .hero-card .hc-icon {
+    background: #30291b !important;
+    color: #e7ca89 !important;
+}
+
+/* Hero text */
+.hero .hero-lead {
+    color: #d0c8b8 !important;
+}
+
+/* NEXORA RECRUITER ANALYTICS */
+
+.analytics-card {
+    background: #191815;
+    border: 1px solid #514b3d;
+    border-radius: 12px;
+    padding: 24px;
+    height: 100%;
+    min-height: 145px;
+    transition: 0.3s ease;
+}
+
+.analytics-card:hover {
+    border-color: #d6b56d;
+    transform: translateY(-4px);
+}
+
+.analytics-card h6 {
+    color: #c5b99f;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.analytics-card h2 {
+    color: #d6b56d;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.analytics-card small {
+    color: #aaa294;
+    font-size: 13px;
+}
+

@@ -1,0 +1,127 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Registration | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'jobs/css/nexora.css' %}?v=2">
+
+    <style>
+        .register-container {
+            max-width: 550px;
+            margin: 70px auto;
+            padding: 20px;
+        }
+
+        .register-card {
+            background: #191816;
+            border: 1px solid #35322c;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .register-card h2 {
+            color: #f5f0e6;
+            font-weight: 700;
+        }
+
+        .register-card label {
+            color: #d6b56d;
+            margin-bottom: 8px;
+        }
+
+        .register-card input {
+            background: #24221e;
+            border: 1px solid #494337;
+            color: #f5f0e6;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .register-card input:focus {
+            background: #24221e;
+            color: #fff;
+            border-color: #d6b56d;
+            box-shadow: none;
+        }
+
+        .register-card .helptext,
+        .register-card ul {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .register-card .errorlist {
+            color: #ff7777;
+        }
+
+        .register-link {
+            color: #d6b56d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h2 class="text-center mb-2">Join Nexora</h2>
+
+        <p class="text-center mb-4" style="color:#aaa;">
+            Create your candidate account
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-3">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p style="color:#ff7777; font-size:13px;">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div style="color:#ff7777;">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit"
+                    class="btn btn-outline-ink btn-pill w-100 mt-3">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="text-center mt-4" style="color:#aaa;">
+            Already have an account?
+            <a href="#" class="register-link">Login</a>
+        </p>
+
+        <p class="text-center mt-3">
+            <a href="{% url 'home' %}" class="register-link">
+                ← Back to Home
+            </a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>
