@@ -33,8 +33,8 @@ Nexora is a Django-based job portal designed to connect job seekers with recruit
 
 1. Clone the repository:
    ```bash
-   git clone YOUR_REPOSITORY_URL
-   cd YOUR_PROJECT_FOLDER
+   git https://github.com/geethika-s-04/Nexora-Job-Portal.git
+   cd Nexora-Job-Portal
    ```
 
 2. Create a virtual environment:
